@@ -34,11 +34,12 @@ test("all internal navigation links point to working routes", async () => {
   }
 });
 
-test("both audience forms are inert without relying on JavaScript", () => {
+test("audience pages offer working next steps while public intake is closed", () => {
   for (const route of ["/hire-workforce", "/career"]) {
     const html = pages.get(route);
-    assert.match(html, /<fieldset disabled=""/, route);
-    assert.match(html, /Submissions are not open yet/, route);
+    if (demo) assert.match(html, /<fieldset disabled=""/, route);
+    else assert.doesNotMatch(html, /<fieldset|<input|<textarea/, route);
+    assert.match(html, route === "/career" ? /Career profile registration is currently closed/ : /href="mailto:info@armstalentpartners.com"/, route);
     assert.doesNotMatch(html, /<form\b/, route);
     assert.doesNotMatch(html, /type="submit"/, route);
   }
@@ -67,7 +68,7 @@ test("fictional jobs are labelled and inert in development, unavailable in produ
     }
   }
   const jobs = pages.get("/jobs");
-  assert.match(jobs, demo ? /fictional samples/ : /No verified live vacancies have been published yet/);
+  assert.match(jobs, demo ? /fictional samples/ : /No current openings/);
   if (!demo) assert.doesNotMatch(jobs, /href="\/jobs\/sample-/);
 });
 
@@ -88,7 +89,7 @@ test('Hindi server output covers public routes, with four industries, Career and
     assert.match(heading??'',/[\u0900-\u097f]/,route);
     assert.match(html,/href="\/career"/,route);
     assert.match(response.headers.get('cache-control')??'',/no-store|private/,route);
-    if(['/career','/hire-workforce'].includes(route)){assert.match(html,/<fieldset disabled=""/);assert.doesNotMatch(html,/<form\b/);}
+    if(['/career','/hire-workforce'].includes(route)){if(demo) assert.match(html,/<fieldset disabled=""/); else assert.doesNotMatch(html,/<fieldset/);assert.doesNotMatch(html,/<form\b/);}
     if(route==='/privacy'){assert.match(html,/2026-11-14.v2/);assert.match(html,/गोपनीयता/);assert.match(html,/24 महीने/);}
   }
   const legacy=await fetch(new URL('/talent-network',base),{redirect:'manual'});assert.equal(legacy.status,308);assert.equal(legacy.headers.get('location'),'/career');

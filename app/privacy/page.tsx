@@ -4,26 +4,32 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { privacyNotice, retentionSchedule } from "@/content/privacy";
 export async function generateMetadata() {
-    return localizedMetadata(pageMetadata("Privacy Notice", "Draft privacy notice and proposed recruitment-data retention schedule for ARMS Talent Partners."));
+    return localizedMetadata(pageMetadata("Privacy Notice", "How to contact ARMS about privacy, how this site uses cookies and what is proposed for future recruitment forms."));
 }
 export default async function Privacy() {
     return localizeTree(<section className="page-hero container narrow privacy-notice">
     <p className="eyebrow">PRIVACY & YOUR INFORMATION</p>
     <h1>Privacy notice.</h1>
+    <p className="lead">You can browse jobs and services without an account. Public job applications, career registration and CV uploads are currently closed.</p>
+    <h2 id="privacy-operator" tabIndex={-1}>Who handles your information</h2>
+    <p>This website is operated by {privacyNotice.legalOperator}, referred to in this notice as ARMS Talent Partners or ARMS. Contact us at the email or business address below with privacy questions or requests.</p>
+    <dl className="privacy-details"><dt>Legal operator</dt><dd>{privacyNotice.legalOperator}</dd><dt>Privacy contact email</dt><dd><a href={`mailto:${privacyNotice.privacyEmail}`}>{privacyNotice.privacyEmail}</a></dd><dt>Business address</dt><dd>{privacyNotice.businessAddress}</dd></dl>
+    <p>For a privacy question about an email you sent us, contact the address above. Please leave out identity documents, bank details and CVs.</p>
+    <h2>Cookies on this website</h2>
+    <p>Your language choice is saved for up to one year. Staff sign-in uses separate cookies for verification and access. This website does not use advertising or analytics cookies.</p>
+
+    <details className="notice">
+      <summary>Proposed privacy notice for recruitment and employer forms</summary>
     <p className="fineprint">Draft version {privacyNotice.version} · Updated {privacyNotice.reviewedOn}</p>
     <div className="notice"><strong>Draft for review — submissions remain disabled.</strong> This notice describes the intended handling of information once recruitment services open on this website. Legal review and the remaining security and data-handling controls are required before collection opens. Do not send personal details or a CV through this preview.</div>
 
     <nav aria-label="Privacy notice contents" className="privacy-contents">
-      <a href="#privacy-operator">Who handles your information</a>
       <a href="#privacy-information">Information and purposes</a>
       <a href="#privacy-sharing">Sharing and storage</a>
       <a href="#privacy-retention">Retention and deletion</a>
       <a href="#privacy-rights">Your choices and requests</a>
     </nav>
 
-    <h2 id="privacy-operator" tabIndex={-1}>Who handles your information</h2>
-    <p>This website is operated by {privacyNotice.legalOperator}, referred to in this notice as ARMS Talent Partners or ARMS. Contact us at the email or business address below with privacy questions or requests.</p>
-    <dl className="privacy-details"><dt>Legal operator</dt><dd>{privacyNotice.legalOperator}</dd><dt>Privacy contact email</dt><dd><a href={`mailto:${privacyNotice.privacyEmail}`}>{privacyNotice.privacyEmail}</a></dd><dt>Business address</dt><dd>{privacyNotice.businessAddress}</dd></dl>
     <p>This notice covers website job applications, career profile registration and employer enquiries. Employment, attendance and payroll records require separate notices and schedules reflecting the employing entity and signed arrangements, including ARMS-managed or client-managed payroll.</p>
 
     <h2 id="privacy-information" tabIndex={-1}>Information and purposes</h2>
@@ -60,5 +66,6 @@ export default async function Privacy() {
     <h2>Cookies and changes to this notice</h2>
     <p>This website uses an essential language-preference cookie to remember your English or Hindi choice for up to one year. Private staff sign-in uses essential session and verification cookies. These cookies do not enrol you in recruitment or marketing. No advertising or analytics integration is active; any future non-essential tracking requires separate review and disclosure.</p>
     <p>Material changes to purposes, recipients or retention must be reflected in a new dated notice and communicated appropriately. A saved application must retain the version of the notice shown when it was submitted; a later notice must not silently expand an earlier permission.</p>
+    </details>
   </section>, await getLocale());
 }

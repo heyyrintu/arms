@@ -33,5 +33,5 @@ export default async function JobDetail({ params }: {
     {job.schedule && <p><strong>Schedule:</strong> <span data-original>{job.schedule}</span></p>}
     {job.expiresAt && <p><strong>Closes:</strong> {new Date(job.expiresAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} India time</p>}
     <h3>Responsibilities</h3><ul className="feature-list">{job.responsibilities.map((text, index) => <li key={index} data-original>{text}</li>)}</ul><h3>Requirements</h3><ul className="feature-list">{job.requirements.map((text, index) => <li key={index} data-original>{text}</li>)}</ul>
-    <p className="notice">Applications are not open yet. Do not send personal details or a CV through this preview.</p><Link href="/career" className="button button-dark">Explore Career ↗</Link></section></>, await getLocale());
+    <p className="notice">Online applications are currently closed. Please do not email your CV or identity documents.</p><Link href="/career" className="button button-dark">Explore Career ↗</Link></section></>, await getLocale());
 }

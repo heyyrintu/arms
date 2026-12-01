@@ -1,6 +1,6 @@
 import {localizeTree} from '@/lib/i18n';
 import {getLocale} from '@/lib/server/locale';
-import { industries } from "@/content/site";
+import { industries, isDemo } from "@/content/site";
 import { privacyNotice, retentionSchedule } from "@/content/privacy";
 type Kind = "employer" | "talent" | "application";
 // Keep the preview inert even without JavaScript. Enable collection only when
@@ -9,6 +9,7 @@ export default async function LeadForm({ kind }: {
     kind: Kind;
     jobId?: string;
 }) {
+    if (!isDemo && process.env.ARMS_PRIVATE_STAGING !== "true") return null;
     const noticeId = `${kind}-form-notice`;
     const retention = retentionSchedule.find(rule => rule.id === (kind === "employer" ? "enquiries" : kind === "talent" ? "talent" : "applications"))!;
     return localizeTree(<div className="lead-form" data-privacy-notice-version={privacyNotice.version}>

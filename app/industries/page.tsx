@@ -5,7 +5,7 @@ import WorkplaceImage from "@/components/WorkplaceImage";
 import { industries } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 export async function generateMetadata() {
-    return localizedMetadata(pageMetadata("Industries We Serve", "Equal commitment to warehousing, transportation, hospitality and gig workforce solutions."));
+    return localizedMetadata(pageMetadata("Industries We Serve", "Staffing services and typical roles in warehousing, transport, hospitality and gig work."));
 }
 export default async function Industries() {
     return localizeTree(
@@ -13,7 +13,7 @@ export default async function Industries() {
             <section className="page-hero container">
                 <p className="eyebrow">INDUSTRIES WE SERVE</p>
                 <h1>Every industry moves differently.<br /><span>People move them all.</span></h1>
-                <p className="lead">Dedicated workforce thinking for different types of work. Equal attention to every industry we serve.</p>
+                <p className="lead">Explore the people and roles behind warehouse shifts, delivery routes, hospitality service and short-term assignments.</p>
             </section>
             <section className="section section-paper">
                 <div className="container industry-grid">

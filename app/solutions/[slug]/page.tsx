@@ -32,7 +32,7 @@ export default async function SolutionDetail({ params }: {
                         <ul className="feature-list">
                             {service.features.map(feature => <li key={feature}>{feature}</li>)}
                         </ul>
-                        <p className="fineprint">Scope, legal obligations and service levels depend on the signed agreement. This page does not guarantee availability or outcome.</p>
+                        <p className="fineprint">We agree the services, responsibilities and service levels with you before work begins.</p>
                     </div>
                 </div>
             </section>

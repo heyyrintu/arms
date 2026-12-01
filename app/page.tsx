@@ -147,7 +147,7 @@ export default async function Home() {
             <article id="home-job-seekers">
               <p className={styles.eyebrow}>FOR JOB SEEKERS</p>
               <h3>Find work. Build what comes next.</h3>
-              <p>Explore current roles or join the career network to hear about suitable future opportunities.</p>
+              <p>Browse openings by industry, location and type of work. Each listing describes the duties and experience the role requires.</p>
               <div className={styles.links}>
                 <Link className={styles.textLink} href="/jobs">Find Jobs</Link>
                 <Link className={styles.textLink} href="/career">Explore Career</Link>
@@ -163,7 +163,7 @@ export default async function Home() {
             <div className="section-intro">
               <p className="eyebrow">OPPORTUNITY IN ACTION</p>
               <h2 id="home-jobs">Real work. Real opportunities.</h2>
-              <p className="section-summary">Explore verified vacancies when available, or register your profile for future openings.</p>
+              <p className="section-summary">Check the location, shift and requirements of a role before deciding if it suits you.</p>
             </div>
             <Link className="button button-outline" href="/jobs">Browse Jobs ↗</Link>
           </div>
@@ -185,8 +185,9 @@ export default async function Home() {
               </article>
             )) : (
               <div className="empty-state">
-                <h3>No live vacancies published yet.</h3>
-                <p>Career registration is not open yet. You can review the registration preview for future opportunities.</p>
+                <h3>No current openings</h3>
+                <p>New openings will appear here. In the meantime, explore the types of work available across our four industries.</p>
+                <Link className="text-link" href="/industries">Explore our industries ↗</Link>
               </div>
             )}
           </div>

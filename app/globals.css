@@ -232,7 +232,7 @@ html[lang=hi]{--font:var(--font-sans),var(--font-hindi)}html[lang=hi] h1,html[la
 /* Imperial Burgundy + Champagne: shared component treatments from the handoff.
    Keep the established routes, audience parity and responsive image crops. */
 :root {
-  --site-grain: url("/design/paper-grain.png");
+  --site-grain: url("/design/fine-sand.png");
   --header-anchor-offset: 92px;
 }
 body {

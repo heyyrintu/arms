@@ -16,7 +16,7 @@ export default async function Solutions() {
       <section className="page-hero container">
         <p className="eyebrow">FOR EMPLOYERS / WORKFORCE SOLUTIONS</p>
         <h1>Beyond recruitment.<br /><span>Built for real work.</span></h1>
-        <p className="lead">Recruitment, deployment, workforce operations and payroll support — connected through one flexible service approach.</p>
+        <p className="lead">Choose the support your site needs, from recruiting a new team to coordinating shifts, checking attendance and preparing payroll inputs.</p>
         <Link href="/hire-workforce" className="button button-dark">Discuss Your Requirements ↗</Link>
       </section>
       <section className="section section-paper">
@@ -28,8 +28,8 @@ export default async function Solutions() {
         </div>
       </section>
       <section className="section container">
-        <SectionIntro eyebrow="FLEXIBLE EMPLOYMENT MODELS" title="The right operating model for each contract.">
-          Where the worker is employed and who is responsible for payroll, records and statutory obligations must be defined in the agreement.
+        <SectionIntro eyebrow="PAYROLL ARRANGEMENTS" title="The right operating model for each contract.">
+          Each agreement identifies the employer and sets out who handles payroll, workforce records and statutory obligations.
         </SectionIntro>
         <div className="audience-grid">
           <article className="audience-card">

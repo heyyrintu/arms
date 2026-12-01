@@ -1,8 +1,33 @@
-import {localizeTree} from '@/lib/i18n';
-import {getLocale,localizedMetadata} from '@/lib/server/locale';
-import LeadForm from "@/components/LeadForm";
+import { localizeTree } from "@/lib/i18n";
+import { getLocale, localizedMetadata } from "@/lib/server/locale";
 import { pageMetadata } from "@/lib/metadata";
+import { privacyNotice } from "@/content/privacy";
+import LeadForm from "@/components/LeadForm";
+
 export async function generateMetadata() {
-    return localizedMetadata(pageMetadata("Hire Workforce", "Tell ARMS about your staffing and workforce management requirements."));
+  return localizedMetadata(pageMetadata("Hire Workforce", "Discuss staffing, shift coverage and payroll support for your site with ARMS Talent Partners."));
 }
-export default async function Hire() { return localizeTree(<><section className="page-hero container"><p className="eyebrow">FOR EMPLOYERS / LET’S GET TO WORK</p><h1>Build a workforce<br /><span>ready for what’s next.</span></h1><p className="lead">Tell us the roles, headcount and operational requirements you need support with. ARMS can discuss an appropriate service and payroll model.</p></section><section className="section section-tint"><div className="container narrow"><h2>Tell us about your requirement.</h2><p>Submitting this form does not constitute a staffing agreement or guarantee availability.</p><LeadForm kind="employer"/></div></section></>, await getLocale()); }
+
+export default async function Hire() {
+  return localizeTree(
+    <>
+      <section className="page-hero container">
+        <p className="eyebrow">FOR EMPLOYERS</p>
+        <h1>Build a workforce<br /><span>ready for what’s next.</span></h1>
+        <p className="lead">Tell us where the work takes place, which roles you need and when each shift starts. We can discuss recruitment, deployment and payroll support for your site.</p>
+        <a className="button button-dark" href={`mailto:${privacyNotice.privacyEmail}`}>Email ARMS about staffing ↗</a>
+      </section>
+      <section className="section section-tint"><div className="container narrow">
+        <h2>What to include in your enquiry</h2>
+        <ul className="feature-list">
+          <li>Your industry, worksite and target start date</li>
+          <li>The roles and number of people you need on each shift</li>
+          <li>Any skills, licences or experience the work requires</li>
+          <li>Whether you need ARMS to manage payroll or support your payroll team</li>
+        </ul>
+        <p>Send your staffing brief to <a className="text-link" href={`mailto:${privacyNotice.privacyEmail}`}>{privacyNotice.privacyEmail}</a>. Please leave out worker records, CVs and identity documents.</p>
+        <LeadForm kind="employer" />
+      </div></section>
+    </>, await getLocale(),
+  );
+}
