@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: {
     params: Promise<{
         slug: string;
     }>;
-}) { const { slug } = await params; const service = services.find(s => s.slug === slug); return service ? localizedMetadata(pageMetadata(service.label, service.intro)) : {}; }
+}) { const { slug } = await params; const service = services.find(s => s.slug === slug); return service ? localizedMetadata(pageMetadata(service.label, service.intro, `/solutions/${slug}`)) : {}; }
 export default async function SolutionDetail({ params }: {
     params: Promise<{ slug: string }>;
 }) {

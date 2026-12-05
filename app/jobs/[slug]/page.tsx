@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: {
     }>;
 }) {
     const { job } = await getPublicJob((await params).slug);
-    return job ? pageMetadata(job.title, job.description.slice(0, 160)) : {};
+    return job ? pageMetadata(job.title, job.description.slice(0, 160), `/jobs/${job.slug}`) : {};
 }
 export default async function JobDetail({ params }: {
     params: Promise<{

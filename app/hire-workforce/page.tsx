@@ -5,7 +5,7 @@ import { privacyNotice } from "@/content/privacy";
 import LeadForm from "@/components/LeadForm";
 
 export async function generateMetadata() {
-  return localizedMetadata(pageMetadata("Hire Workforce", "Discuss staffing, shift coverage and payroll support for your site with ARMS Talent Partners."));
+  return localizedMetadata(pageMetadata("Hire Workforce", "Discuss staffing, shift coverage and payroll support for your site with ARMS Talent Partners.", "/hire-workforce"));
 }
 
 export default async function Hire() {
@@ -15,7 +15,7 @@ export default async function Hire() {
         <p className="eyebrow">FOR EMPLOYERS</p>
         <h1>Build a workforce<br /><span>ready for what’s next.</span></h1>
         <p className="lead">Tell us where the work takes place, which roles you need and when each shift starts. We can discuss recruitment, deployment and payroll support for your site.</p>
-        <a className="button button-dark" href={`mailto:${privacyNotice.privacyEmail}`}>Email ARMS about staffing ↗</a>
+        <a className="button button-dark" href={`mailto:${privacyNotice.privacyEmail}?subject=${encodeURIComponent("Workforce staffing enquiry")}`}>Email ARMS about staffing ↗</a>
       </section>
       <section className="section section-tint"><div className="container narrow">
         <h2>What to include in your enquiry</h2>

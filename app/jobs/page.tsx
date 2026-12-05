@@ -7,7 +7,7 @@ import { getPublicJobs } from '@/lib/server/jobs';
 import { pageMetadata } from '@/lib/metadata';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
-    return localizedMetadata(pageMetadata('Find Jobs', 'Explore approved job openings and future career opportunities with ARMS.'));
+    return localizedMetadata(pageMetadata('Find Jobs', 'Explore approved job openings and future career opportunities with ARMS.', "/jobs"));
 }
 export default async function Jobs({ searchParams }: {
     searchParams: Promise<{

@@ -5,7 +5,7 @@ import WorkplaceImage from "@/components/WorkplaceImage";
 import { industries } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 export async function generateMetadata() {
-    return localizedMetadata(pageMetadata("Industries We Serve", "Staffing services and typical roles in warehousing, transport, hospitality and gig work."));
+    return localizedMetadata(pageMetadata("Industries We Serve", "Staffing services and typical roles in warehousing, transport, hospitality and gig work.", "/industries"));
 }
 export default async function Industries() {
     return localizeTree(

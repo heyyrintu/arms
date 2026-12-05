@@ -1,10 +1,10 @@
 import {localizeTree} from '@/lib/i18n';
 import {getLocale,localizedMetadata} from '@/lib/server/locale';
 import Link from "next/link";
-import { pageMetadata } from "@/lib/metadata";
+import { isPublicCompanySite, pageMetadata } from "@/lib/metadata";
 import { privacyNotice, retentionSchedule } from "@/content/privacy";
 export async function generateMetadata() {
-    return localizedMetadata(pageMetadata("Privacy Notice", "How to contact ARMS about privacy, how this site uses cookies and what is proposed for future recruitment forms."));
+    return localizedMetadata(pageMetadata("Privacy Notice", "How ARMS handles website enquiries and language preferences, and where to send privacy questions.", "/privacy"));
 }
 export default async function Privacy() {
     return localizeTree(<section className="page-hero container narrow privacy-notice">
@@ -15,10 +15,12 @@ export default async function Privacy() {
     <p>This website is operated by {privacyNotice.legalOperator}, referred to in this notice as ARMS Talent Partners or ARMS. Contact us at the email or business address below with privacy questions or requests.</p>
     <dl className="privacy-details"><dt>Legal operator</dt><dd>{privacyNotice.legalOperator}</dd><dt>Privacy contact email</dt><dd><a href={`mailto:${privacyNotice.privacyEmail}`}>{privacyNotice.privacyEmail}</a></dd><dt>Business address</dt><dd>{privacyNotice.businessAddress}</dd></dl>
     <p>For a privacy question about an email you sent us, contact the address above. Please leave out identity documents, bank details and CVs.</p>
+    <h2>Email enquiries</h2>
+    <p>If you email ARMS, we use your email address and message to respond and follow up on your enquiry.</p>
     <h2>Cookies on this website</h2>
     <p>Your language choice is saved for up to one year. Staff sign-in uses separate cookies for verification and access. This website does not use advertising or analytics cookies.</p>
 
-    <details className="notice">
+    {!isPublicCompanySite() && <details className="notice">
       <summary>Proposed privacy notice for recruitment and employer forms</summary>
     <p className="fineprint">Draft version {privacyNotice.version} · Updated {privacyNotice.reviewedOn}</p>
     <div className="notice"><strong>Draft for review — submissions remain disabled.</strong> This notice describes the intended handling of information once recruitment services open on this website. Legal review and the remaining security and data-handling controls are required before collection opens. Do not send personal details or a CV through this preview.</div>
@@ -66,6 +68,6 @@ export default async function Privacy() {
     <h2>Cookies and changes to this notice</h2>
     <p>This website uses an essential language-preference cookie to remember your English or Hindi choice for up to one year. Private staff sign-in uses essential session and verification cookies. These cookies do not enrol you in recruitment or marketing. No advertising or analytics integration is active; any future non-essential tracking requires separate review and disclosure.</p>
     <p>Material changes to purposes, recipients or retention must be reflected in a new dated notice and communicated appropriately. A saved application must retain the version of the notice shown when it was submitted; a later notice must not silently expand an earlier permission.</p>
-    </details>
+    </details>}
   </section>, await getLocale());
 }

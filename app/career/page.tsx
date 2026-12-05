@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 import LeadForm from "@/components/LeadForm";
 
 export async function generateMetadata() {
-  return localizedMetadata(pageMetadata("Career", "Explore frontline roles with ARMS and see what to check when choosing a shift, project or gig assignment."));
+  return localizedMetadata(pageMetadata("Career", "Explore frontline roles with ARMS and see what to check when choosing a shift, project or gig assignment.", "/career"));
 }
 
 export default async function Career() {

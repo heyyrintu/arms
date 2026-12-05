@@ -4,6 +4,8 @@ import { test } from "node:test";
 const base = new URL(process.env.ARMS_TEST_URL || "http://127.0.0.1:3000");
 // Never allow this fixture-only suite to send even empty POSTs to a public site.
 assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(base.hostname), "Use a local preview server");
+const publicCompany = process.env.ARMS_TEST_PUBLIC_COMPANY === "true";
+const publicOrigin = "https://armstalentpartners.com";
 const demo = process.env.ARMS_TEST_DEMO === "true";
 const industries = ["warehousing-fulfillment", "transportation-drivers", "cafes-hospitality","gig-work"];
 const solutions = ["build-your-workforce", "manage-your-workforce", "support-your-workforce"];
@@ -11,14 +13,21 @@ const samples = ["sample-warehouse-associate", "sample-delivery-driver", "sample
 const routes = ["/", "/about", "/solutions", "/industries", "/jobs", "/hire-workforce", "/career", "/contact", "/candidate-support", "/privacy", ...industries.map(s => `/industries/${s}`), ...solutions.map(s => `/solutions/${s}`)];
 const pages = new Map();
 
-test("every primary public route renders with one h1 and remains no-index", async () => {
+test("every primary route renders with one h1 and the expected search metadata", async () => {
   for (const route of routes) {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200, route);
     const html = await response.text();
     pages.set(route, html);
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, route);
-    assert.match(html, /<meta name="robots" content="noindex, nofollow"/, route);
+    if (publicCompany) {
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      assert.ok(canonical, route);
+      assert.equal(new URL(canonical).href, new URL(route, publicOrigin).href, route);
+      assert.doesNotMatch(html, /<meta name="robots" content="noindex|class="preview-banner"/, route);
+    } else {
+      assert.match(html, /<meta name="robots" content="noindex, nofollow"/, route);
+    }
   }
 });
 
@@ -72,8 +81,24 @@ test("fictional jobs are labelled and inert in development, unavailable in produ
   if (!demo) assert.doesNotMatch(jobs, /href="\/jobs\/sample-/);
 });
 
-test("preview robots prevent crawling and unknown pages return 404", async () => {
-  assert.match(await (await fetch(new URL("/robots.txt", base))).text(), /Disallow: \//);
+test("robots and sitemap match the release mode, with unknown routes returning 404", async () => {
+  const robots = await (await fetch(new URL("/robots.txt", base))).text();
+  const sitemap = await (await fetch(new URL("/sitemap.xml", base))).text();
+  if (publicCompany) {
+    assert.match(robots, /^Allow: \/$/m);
+    for (const path of ["/admin", "/api", "/staging", "/design-preview"]) {
+      assert.ok(robots.includes(`Disallow: ${path}`), path);
+    }
+    assert.ok(robots.includes(`Sitemap: ${publicOrigin}/sitemap.xml`));
+    assert.deepEqual(
+      [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(),
+      routes.map(route => publicOrigin + route).sort(),
+    );
+  } else {
+    assert.match(robots, /^Disallow: \/$/m);
+    assert.doesNotMatch(robots, /Sitemap:/);
+    assert.doesNotMatch(sitemap, /<loc>/);
+  }
   for (const route of ["/not-a-real-page", "/industries/not-a-sector", "/solutions/not-a-service", "/jobs/not-a-vacancy"]) {
     assert.equal((await fetch(new URL(route, base))).status, 404, route);
   }
@@ -90,7 +115,15 @@ test('Hindi server output covers public routes, with four industries, Career and
     assert.match(html,/href="\/career"/,route);
     assert.match(response.headers.get('cache-control')??'',/no-store|private/,route);
     if(['/career','/hire-workforce'].includes(route)){if(demo) assert.match(html,/<fieldset disabled=""/); else assert.doesNotMatch(html,/<fieldset/);assert.doesNotMatch(html,/<form\b/);}
-    if(route==='/privacy'){assert.match(html,/2026-11-14.v2/);assert.match(html,/गोपनीयता/);assert.match(html,/24 महीने/);}
+    if (route === '/privacy') {
+      assert.match(html, /ईमेल से पूछताछ/);
+      assert.match(html, /गोपनीयता/);
+      if (publicCompany) assert.doesNotMatch(html, /2026-11-14.v2|24 महीने/);
+      else {
+        assert.match(html, /2026-11-14.v2/);
+        assert.match(html, /24 महीने/);
+      }
+    }
   }
   const legacy=await fetch(new URL('/talent-network',base),{redirect:'manual'});assert.equal(legacy.status,308);assert.equal(legacy.headers.get('location'),'/career');
 });

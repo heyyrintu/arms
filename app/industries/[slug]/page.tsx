@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: {
     params: Promise<{
         slug: string;
     }>;
-}) { const { slug } = await params; const i = industries.find(x => x.slug === slug); return i ? localizedMetadata(pageMetadata(i.name, i.summary)) : {}; }
+}) { const { slug } = await params; const i = industries.find(x => x.slug === slug); return i ? localizedMetadata(pageMetadata(i.name, i.summary, `/industries/${slug}`)) : {}; }
 export default async function IndustryDetail({ params }: {
     params: Promise<{ slug: string }>;
 }) {

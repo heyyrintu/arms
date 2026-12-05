@@ -1,3 +1,13 @@
-import type {MetadataRoute} from "next";
-import {isDemo} from "@/content/site";
-export default function robots():MetadataRoute.Robots {const ready=process.env.NEXT_PUBLIC_SITE_LAUNCH_READY === "true" && !isDemo;return {rules:ready?{userAgent:"*",allow:"/"}:{userAgent:"*",disallow:"/"}};}
+import type { MetadataRoute } from "next";
+import { isPublicCompanySite, siteOrigin } from "@/lib/metadata";
+
+export const dynamic = "force-dynamic";
+
+export default function robots(): MetadataRoute.Robots {
+  if (!isPublicCompanySite()) return { rules: { userAgent: "*", disallow: "/" } };
+
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/staging", "/design-preview"] },
+    sitemap: `${siteOrigin}/sitemap.xml`,
+  };
+}

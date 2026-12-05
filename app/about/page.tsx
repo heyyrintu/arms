@@ -5,7 +5,7 @@ import WorkplaceImage from '@/components/WorkplaceImage';
 import { industries } from '@/content/site';
 import { pageMetadata } from '@/lib/metadata';
 export async function generateMetadata() {
-    return localizedMetadata(pageMetadata('About ARMS', 'Our mission, vision and people-first approach to workforce management, gig work and career opportunities.'));
+    return localizedMetadata(pageMetadata('About ARMS', 'Our mission, vision and people-first approach to workforce management, gig work and career opportunities.', "/about"));
 }
 export default async function About() {
     return localizeTree(<>

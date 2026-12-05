@@ -1,6 +1,6 @@
 /* Synced by scripts/sync-design-system.mjs. Edit the source design-system tokens first. */
 /* ==========================================================================
-   ARMS Talent Partners — Design Tokens v1.0  (17 Nov 2026)
+   ARMS Talent Partners — Design Tokens v1.1  (1 Dec 2026)
    Theme: Imperial Burgundy + Champagne. Supersedes the teal-v1 palette
    (archived in output/archive/teal-v1). Font files: ../assets/fonts
    ========================================================================== */
@@ -107,6 +107,18 @@
 
   --leading-tight:1.08; --leading-snug:1.2; --leading-normal:1.6; --leading-hindi:1.85;
   --tracking-display:-.035em; --tracking-heading:-.02em; --tracking-eyebrow:.18em; --tracking-wordmark:.08em;
+
+  /* Website editorial roles */
+  --font-editorial: Georgia,"Times New Roman",var(--font-sans);
+  --home-display: clamp(3.25rem, 5.85vw, 5.65rem);
+  --home-display-mobile: clamp(2.4rem, 9.2vw, 3.4rem);
+  --home-heading: clamp(2.2rem, 4.2vw, 4.1rem);
+  --page-heading: clamp(2.55rem, 5.55vw, 5.15rem);
+  --home-tracking: -.06em;
+  --home-section-y: clamp(68px, 8vw, 118px);
+  --paper-panel-padding: clamp(18px, 3.6vw, 42px);
+  --paper-panel-radius: 0;
+  --layer-offset: clamp(6px, .6vw, 10px);
 
   /* ---------- 4. Space (4px base) ---------- */
   --space-0:0; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;

@@ -6,7 +6,7 @@ import { localizeTree } from "@/lib/i18n";
 import { getLocale, localizedMetadata } from "@/lib/server/locale";
 
 export async function generateMetadata() {
-  return localizedMetadata(pageMetadata("Workforce Solutions", "Talent acquisition, workforce coordination and contract-specific payroll administration."));
+  return localizedMetadata(pageMetadata("Workforce Solutions", "Talent acquisition, workforce coordination and contract-specific payroll administration.", "/solutions"));
 }
 
 export default async function Solutions() {

@@ -123,3 +123,15 @@ Private CV/review increment (15 November 2026): [docs/24](docs/24-PRIVATE-CV-AND
 Private infrastructure update (15 November 2026): [docs/25](docs/25-PRIVATE-INTEGRATION-VERIFICATION.md) records applied empty intake migrations/restricted roles, real rollback-only PostgreSQL checks and an actual instance-credential private bucket round trip. The scanner host/capacity decision and full collection/retention/privacy approvals remain open; all collection and worker gates stay disabled. No deployment occurred.
 
 Owner-approved same-VPS scanner (15 November 2026): [docs/26](docs/26-SAME-VPS-SCANNER.md) records the capped private ClamAV installation and engine/maintenance checks. The site and real submissions remain disabled pending full workflow/privacy/operational approval.
+
+## Email-only company website release
+
+The root `Dockerfile` packages the company website as a standalone app for port
+3000. With the build argument `NEXT_PUBLIC_SITE_LAUNCH_READY=true`, approved
+company pages link to their canonical URLs and appear in the sitemap. The public
+privacy page describes email enquiries and language preferences. The separate
+private staging app retains the recruitment draft and synthetic workflows.
+
+Use the company-site section of `docs/10-LAUNCH-CHECKLIST.md` for sign-off and
+the domain switch. The same local HTTP suite checks the company build when
+`ARMS_TEST_PUBLIC_COMPANY=true` is set.

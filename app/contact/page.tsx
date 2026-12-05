@@ -5,7 +5,7 @@ import { privacyNotice } from "@/content/privacy";
 import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
-  return localizedMetadata(pageMetadata("Contact", "Connect with ARMS Talent Partners about staffing, jobs or candidate support."));
+  return localizedMetadata(pageMetadata("Contact", "Connect with ARMS Talent Partners about staffing, jobs or candidate support.", "/contact"));
 }
 
 export default async function Contact() {

@@ -5,9 +5,14 @@ import { industries, industryName } from "@/content/site";
 import { localizeTree, type Locale } from "@/lib/i18n";
 import { getLocale } from "@/lib/server/locale";
 import { getPublicJobs } from "@/lib/server/jobs";
+import { isPublicCompanySite } from "@/lib/metadata";
 import styles from "./home.module.css";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata() {
+  return isPublicCompanySite() ? { alternates: { canonical: "/" } } : {};
+}
 const stages = ["Plan", "Source", "Deploy", "Coordinate", "Administer", "Improve"];
 const examplePlan = [
   { team: "Warehouse associates", shift: "Morning", stage: "Sourcing" },
