@@ -30,6 +30,7 @@ export default function Header() {
       <div className="container header-inner">
         <Link href="/" aria-label="ARMS Talent Partners home" onClick={() => setOpen(false)} className="logo-link">
           <Image src={wordmark} alt="" sizes="(max-width: 650px) 140px, 160px" preload className="wordmark"/>
+          <span className="header-tagline">Together for a Better Tomorrow</span>
         </Link>
         <LanguageSwitch />
                 <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-links" onClick={() => setOpen(!open)}>

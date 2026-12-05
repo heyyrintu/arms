@@ -310,6 +310,22 @@ html[lang="hi"] :is(.editorial-accent, .page-hero h1 > span) {
   border-color: var(--color-border-strong);
 }
 .header-inner { min-height: 74px; }
+.header-inner .logo-link {
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 4px;
+}
+.header-tagline {
+  max-width: 160px;
+  color: var(--color-text-brand);
+  font-size: .625rem;
+  font-style: italic;
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+html[lang="hi"] .header-tagline { font-style: normal; }
 .nav-links a, .menu-toggle { color: var(--color-text-heading); }
 .button, .nav-action, .menu-toggle, .language-switch,
 .language-switch button, .intake-review nav a {
@@ -456,6 +472,7 @@ input:not(:disabled):focus, select:not(:disabled):focus, textarea:not(:disabled)
   }
   .header-inner .logo-link { min-height: 48px; }
   .header-inner .wordmark { width: clamp(120px, 21vw, 140px); }
+  .header-tagline { max-width: clamp(120px, 21vw, 140px); }
   .header-inner > .language-control { order: 2; margin-inline-start: auto; }
   .header-inner > .menu-toggle { margin-inline-start: 0; font-size: .875rem; }
   .header-inner > .nav { order: 4; }
