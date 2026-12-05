@@ -25,13 +25,6 @@
   background: var(--arms-maroon-950);
 }
 
-.editorial-frame .workplace-image figcaption {
-  border: 0;
-  padding: 8px 10px;
-  color: var(--color-text-inverse-sub);
-  font-size: .6875rem;
-}
-
 .page-hero h1 {
   max-width: 23ch;
   font-size: clamp(2.55rem, 5.55vw, 5.15rem);
@@ -145,7 +138,6 @@ main > :is(.section, .page-hero) :is(h2, h3):not(.notice *) {
 
 .industry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .industry-grid .industry-card { border-radius: 0; background: var(--color-bg-raised); }
-.industry-grid .workplace-image figcaption { padding: 8px 12px; font-size: .6875rem; }
 .industry-grid .industry-card-text {
   padding: 16px 16px 20px;
   border-top: 0;

@@ -242,7 +242,6 @@
 }
 
 .industryGrid article { scroll-margin-block-start: var(--header-anchor-offset); }
-.industryGrid :global(.workplace-image) figcaption { min-height: 51px; padding: 7px 13px; font-size: .6875rem; }
 .industryCopy { padding: 12px 16px 20px; }
 .industryCopy h3 { font-size: clamp(1rem, 1.5vw, 1.3rem); letter-spacing: -.03em; }
 
@@ -333,6 +332,5 @@
   .sectorStrip li:nth-child(even) { border-inline-end: 1px solid var(--color-border); }
   .sectorStrip li:nth-child(n + 3) { border-top: 1px solid var(--color-border); }
   .audienceGrid, .industryGrid, .lifecycleLayout, .faqLayout { grid-template-columns: 1fr; }
-  .industryGrid :global(.workplace-image) figcaption { min-height: 0; }
   .industryCopy a { min-height: 44px; }
 }

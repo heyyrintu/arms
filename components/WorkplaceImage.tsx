@@ -29,6 +29,5 @@ export default async function WorkplaceImage({ category, variant = "card", sizes
       <div className="workplace-image-frame">
         <Image src={image.src} alt={image.alt} sizes={sizes ?? defaultSizes} preload={variant === "panorama"} loading={variant === "feature" ? "eager" : undefined}/>
       </div>
-      <figcaption>AI-generated concept · illustrative people and workplaces</figcaption>
     </figure>), await getLocale());
 }
