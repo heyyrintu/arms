@@ -2,6 +2,7 @@ import {localizeTree} from '@/lib/i18n';
 import {getLocale,localizedMetadata} from '@/lib/server/locale';
 import Link from "next/link";
 import { isPublicCompanySite, pageMetadata } from "@/lib/metadata";
+import { getTallyEnquiry } from "@/lib/tally-enquiry";
 import { privacyNotice, retentionSchedule } from "@/content/privacy";
 export async function generateMetadata() {
     return localizedMetadata(pageMetadata("Privacy Notice", "How ARMS handles website enquiries and language preferences, and where to send privacy questions.", "/privacy"));
@@ -17,6 +18,10 @@ export default async function Privacy() {
     <p>For a privacy question about an email you sent us, contact the address above. Please leave out identity documents, bank details and CVs.</p>
     <h2>Email enquiries</h2>
     <p>If you email ARMS, we use your email address and message to respond and follow up on your enquiry.</p>
+    {getTallyEnquiry() && <>
+      <h2 id="staffing-enquiries">Staffing enquiries</h2>
+      <p>Our staffing enquiry form is hosted by Tally. Tally receives the details you submit so ARMS can review your request and contact you about it. For questions about your submission, use the ARMS privacy contact above.</p>
+    </>}
     <h2>Cookies on this website</h2>
     <p>Your language choice is saved for up to one year. Staff sign-in uses separate cookies for verification and access. This website does not use advertising or analytics cookies.</p>
 
