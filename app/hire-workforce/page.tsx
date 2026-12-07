@@ -2,9 +2,9 @@ import { localizeTree } from "@/lib/i18n";
 import { getLocale, localizedMetadata } from "@/lib/server/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { privacyNotice } from "@/content/privacy";
-import Link from "next/link";
 import { getTallyEnquiry } from "@/lib/tally-enquiry";
 import LeadForm from "@/components/LeadForm";
+import StaffingEnquiry from "@/components/StaffingEnquiry";
 
 export async function generateMetadata() {
   return localizedMetadata(pageMetadata("Hire Workforce", "Discuss staffing, shift coverage and payroll support for your site with ARMS Talent Partners.", "/hire-workforce"));
@@ -12,6 +12,7 @@ export async function generateMetadata() {
 
 export default async function Hire() {
   const enquiry = getTallyEnquiry();
+  const locale = await getLocale();
   return localizeTree(
     <>
       <section className="page-hero container">
@@ -32,13 +33,7 @@ export default async function Hire() {
         <p>Send your staffing brief to <a className="text-link" href={`mailto:${privacyNotice.privacyEmail}`}>{privacyNotice.privacyEmail}</a>. Please leave out worker records, CVs and identity documents.</p>
         {!enquiry && <LeadForm kind="employer" />}
       </div></section>
-      {enquiry && <section className="section container narrow staffing-enquiry" id="staffing-enquiry" aria-labelledby="staffing-enquiry-title">
-        <h2 id="staffing-enquiry-title">Staffing enquiry</h2>
-        <p>We use Tally to collect your details so ARMS can respond to your staffing request.</p>
-        <p><Link href="/privacy#staffing-enquiries" className="text-link">Read our privacy notice</Link></p>
-        <iframe className="staffing-enquiry-frame" src={enquiry.embedUrl} title="ARMS staffing enquiry form" loading="lazy" referrerPolicy="no-referrer" />
-        <a className="text-link" href={enquiry.formUrl}>Open the form on Tally ↗</a>
-      </section>}
-    </>, await getLocale(),
+      {enquiry && <StaffingEnquiry enquiry={enquiry} locale={locale} />}
+    </>, locale,
   );
 }

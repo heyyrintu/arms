@@ -1,3 +1,5 @@
+import StaffingEnquiry from "@/components/StaffingEnquiry";
+import { getTallyEnquiry } from "@/lib/tally-enquiry";
 import Link from "next/link";
 import WorkplaceImage from "@/components/WorkplaceImage";
 import WorkforceServices from "@/components/WorkforceServices";
@@ -71,6 +73,7 @@ function WorkforcePlan({ locale }: { locale: Locale }) {
 export default async function Home() {
   const [locale, { jobs, unavailable }] = await Promise.all([getLocale(), getPublicJobs()]);
   const isDemo = jobs.some(job => job.isSample);
+  const enquiry = getTallyEnquiry();
   return localizeTree(
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="home-title">
@@ -147,7 +150,10 @@ export default async function Home() {
               <p className={styles.eyebrow}>FOR BUSINESSES</p>
               <h3>Stronger teams. Smarter operations.</h3>
               <p>Source, deploy and coordinate your workforce with services shaped around your operation.</p>
-              <Link className={styles.textLink} href="/solutions">Workforce Solutions</Link>
+              <div className={styles.links}>
+                <Link className={styles.textLink} href="/solutions">Workforce Solutions</Link>
+                {enquiry && <a className={styles.textLink} href="#staffing-enquiry">Send a staffing enquiry ↗</a>}
+              </div>
             </article>
             <article id="home-job-seekers">
               <p className={styles.eyebrow}>FOR JOB SEEKERS</p>
@@ -199,6 +205,8 @@ export default async function Home() {
           <div className="section-end"><Link href="/career" className="text-link">Career ↗</Link></div>
         </div>
       </section>
+
+      {enquiry && <StaffingEnquiry enquiry={enquiry} locale={locale} />}
 
       <section className={styles.faq} aria-labelledby="home-faq">
         <div className={`${styles.shell} ${styles.faqLayout}`}>

@@ -7,7 +7,7 @@ export function getTallyEnquiry() {
   }
 
   return {
-    embedUrl: `https://tally.so/embed/${id}?alignLeft=1&hideTitle=1&transparentBackground=1`,
+    embedUrl: `https://tally.so/embed/${id}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`,
     formUrl: `https://tally.so/r/${id}`,
   };
 }
