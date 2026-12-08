@@ -10,11 +10,11 @@ export default function StaffingEnquiry({ enquiry, locale }: { enquiry: Enquiry;
     <section className="section container staffing-enquiry" id="staffing-enquiry" aria-labelledby="staffing-enquiry-title">
       <div className="staffing-enquiry-panel">
         <h2 id="staffing-enquiry-title">{translate("Staffing enquiry", locale)}</h2>
-        <p>{translate("We use Tally to collect your details so ARMS can respond to your staffing request.", locale)}</p>
+        <p>{translate("Tell us about your staffing needs. Our team will get in touch to discuss how we can help.", locale)}</p>
         <StaffingEnquiryFrame src={enquiry.embedUrl} title={translate("ARMS staffing enquiry form", locale)} />
         <div className="staffing-enquiry-links">
           <Link href="/privacy#staffing-enquiries" className="text-link">{translate("Read our privacy notice", locale)}</Link>
-          <a className="text-link" href={enquiry.formUrl}>{translate("Open the form on Tally ↗", locale)}</a>
+          <a className="text-link" href={enquiry.formUrl}>{translate("Open form in a separate page ↗", locale)}</a>
         </div>
       </div>
     </section>
